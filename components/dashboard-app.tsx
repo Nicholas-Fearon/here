@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Search } from "lucide-react";
+import { FolderPlus, Search, Upload } from "lucide-react";
 
 import { DocumentCard } from "@/components/document-card";
 import { NewFolderForm } from "@/components/new-folder-form";
@@ -56,6 +56,28 @@ export function DashboardApp() {
     [folders, documents],
   );
 
+  const totalSize = useMemo(
+    () => documents.reduce((sum, document) => sum + document.size_bytes, 0),
+    [documents],
+  );
+
+  const recentCount = useMemo(() => {
+    const now = Date.now();
+    const week = 7 * 24 * 60 * 60 * 1000;
+
+    return documents.filter((document) => now - new Date(document.created_at).getTime() < week).length;
+  }, [documents]);
+
+  const totalSizeLabel = useMemo(() => {
+    const megabytes = totalSize / 1024 / 1024;
+
+    if (megabytes >= 1) {
+      return `${Math.round(megabytes * 10) / 10} MB`;
+    }
+
+    return `${Math.round(totalSize / 1024)} KB`;
+  }, [totalSize]);
+
   const documentsWithFolder: DocumentWithFolder[] = useMemo(
     () =>
       visibleDocuments.map((document) => ({
@@ -101,7 +123,7 @@ export function DashboardApp() {
 
       <section className="main-content">
         <header className="hero-panel">
-          <div>
+          <div className="hero-copy-block">
             <p className="eyebrow">Here dashboard</p>
             <h2>Organize the paperwork you actually need.</h2>
             <p className="lead">
@@ -109,41 +131,80 @@ export function DashboardApp() {
               anything else you want easy to find later.
             </p>
           </div>
+
+          <div className="dashboard-summary-grid">
+            <div className="summary-card">
+              <span>Total documents</span>
+              <strong>{documents.length}</strong>
+            </div>
+            <div className="summary-card">
+              <span>Folders</span>
+              <strong>{folders.length}</strong>
+            </div>
+            <div className="summary-card">
+              <span>Added this week</span>
+              <strong>{recentCount}</strong>
+            </div>
+            <div className="summary-card">
+              <span>Library size</span>
+              <strong>{totalSizeLabel}</strong>
+            </div>
+          </div>
         </header>
 
         <section className="content-grid">
           <div className="stack">
-            <div className="panel">
+            <div className="panel control-deck">
               <div className="section-heading">
-                <h2>Search</h2>
+                <div>
+                  <span className="eyebrow">Workspace</span>
+                  <h2>Search and organize</h2>
+                </div>
               </div>
 
-              <div className="search-toolbar">
+              <div className="search-toolbar control-search">
                 <label className="search-field">
                   <Search size={16} />
                   <input
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
                     type="search"
-                    placeholder="Search by name or tags"
+                    placeholder="Search by name, tag, or folder"
                   />
                 </label>
               </div>
-            </div>
 
-            <div className="panel">
-              <div className="section-heading">
-                <h2>Upload documents</h2>
+              <div className="control-grid">
+                <div className="control-panel">
+                  <div className="control-panel-header">
+                    <Upload size={18} />
+                    <div>
+                      <h3>Upload</h3>
+                      <p className="muted-copy">Add files into the selected folder.</p>
+                    </div>
+                  </div>
+                  {folders.length ? (
+                    <UploadForm
+                      folders={folders}
+                      selectedFolderId={selectedFolder}
+                      onUpload={handleUpload}
+                    />
+                  ) : (
+                    <p className="muted-copy">Create a folder first, then upload documents into it.</p>
+                  )}
+                </div>
+
+                <div className="control-panel">
+                  <div className="control-panel-header">
+                    <FolderPlus size={18} />
+                    <div>
+                      <h3>New folder</h3>
+                      <p className="muted-copy">Create clean categories for your files.</p>
+                    </div>
+                  </div>
+                  <NewFolderForm onCreateFolder={handleCreateFolder} />
+                </div>
               </div>
-              {folders.length ? (
-                <UploadForm
-                  folders={folders}
-                  selectedFolderId={selectedFolder}
-                  onUpload={handleUpload}
-                />
-              ) : (
-                <p className="muted-copy">Create a folder first, then upload documents into it.</p>
-              )}
             </div>
 
             <div className="panel">
@@ -173,13 +234,6 @@ export function DashboardApp() {
           </div>
 
           <div className="stack">
-            <div className="panel">
-              <div className="section-heading">
-                <h2>Create folder</h2>
-              </div>
-              <NewFolderForm onCreateFolder={handleCreateFolder} />
-            </div>
-
             <div className="panel">
               <div className="section-heading">
                 <h2>Current view</h2>

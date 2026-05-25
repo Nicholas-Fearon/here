@@ -43,7 +43,7 @@ export function UploadForm({
   }
 
   return (
-    <form className="upload-form" onSubmit={handleSubmit}>
+    <form className="upload-form compact-form" onSubmit={handleSubmit}>
       <label className="field">
         <span>Files</span>
         <input name="files" type="file" multiple required />
@@ -77,7 +77,7 @@ export function UploadForm({
         </label>
       </div>
 
-      <button className="primary-button" type="submit" disabled={isUploading}>
+      <button className="primary-button wide-button" type="submit" disabled={isUploading}>
         {isUploading ? "Uploading..." : "Upload documents"}
       </button>
     </form>

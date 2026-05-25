@@ -15,7 +15,8 @@ export function Sidebar({ folders, activeFolder, onSelectFolder }: SidebarProps)
   return (
     <aside className="sidebar">
       <div className="sidebar-card">
-        <div className="section-heading">
+        <div className="sidebar-heading">
+          <span className="eyebrow">Navigation</span>
           <h2>Folders</h2>
         </div>
 
@@ -48,13 +49,16 @@ export function Sidebar({ folders, activeFolder, onSelectFolder }: SidebarProps)
       </div>
 
       <div className="sidebar-card tip-card">
+        <div className="sidebar-heading compact">
+          <span className="eyebrow">How it works</span>
+        </div>
         <div className="tip-line">
           <FileText size={16} />
-          <span>Upload PDFs and images</span>
+          <span>Store PDFs, scans, and image documents locally.</span>
         </div>
         <div className="tip-line">
           <Search size={16} />
-          <span>Search by file name, tags, or folder</span>
+          <span>Use folders and tags to find documents faster.</span>
         </div>
       </div>
     </aside>

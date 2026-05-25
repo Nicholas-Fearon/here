@@ -7,14 +7,34 @@ export default function HomePage() {
   return (
     <main className="marketing-shell">
       <section className="marketing-hero panel">
-        <Brand />
+        <div className="hero-stack">
+          <Brand />
+
+          <div className="hero-status-card">
+            <div className="status-chip">Local-first MVP</div>
+            <div className="hero-metrics">
+              <div>
+                <strong>Organize</strong>
+                <span>folders for bills, ID, travel, and records</span>
+              </div>
+              <div>
+                <strong>Search</strong>
+                <span>fast lookups by name, tag, and folder</span>
+              </div>
+              <div>
+                <strong>Open</strong>
+                <span>documents directly from your browser library</span>
+              </div>
+            </div>
+          </div>
+        </div>
 
         <div className="hero-copy">
           <p className="eyebrow">Document hub</p>
           <h2>Keep every important document exactly where you expect it.</h2>
           <p className="lead">
-            Here gives you tidy folders and quick search so your passport,
-            bills, and identity documents are never buried.
+            A clean personal archive for passports, bills, letters, and records.
+            Built to feel simple, structured, and easy to trust.
           </p>
 
           <div className="hero-actions">
@@ -33,24 +53,24 @@ export default function HomePage() {
         <article className="panel feature-card">
           <Upload size={22} />
           <h3>Upload once</h3>
-          <p>Store PDFs, scans, and photos directly in your browser for the MVP.</p>
+          <p>Keep PDFs, scans, and photos in a single local library with no setup overhead.</p>
         </article>
         <article className="panel feature-card">
           <Lock size={22} />
-          <h3>Simple MVP</h3>
-          <p>Skip auth for now and focus on the core upload, organize, and search flow.</p>
+          <h3>Clear structure</h3>
+          <p>Use folders and tags to keep important paperwork organized without clutter.</p>
         </article>
         <article className="panel feature-card">
           <Search size={22} />
           <h3>Search quickly</h3>
-          <p>Find items by document name, folder, or custom tags.</p>
+          <p>Find documents fast by filename, folder, or custom tags as your library grows.</p>
         </article>
       </section>
 
       <section className="panel cta-banner">
         <div>
           <p className="eyebrow">Built for real-life paperwork</p>
-          <h3>Water bill today, passport tomorrow, tax letter next week.</h3>
+          <h3>One place for the documents you need now and the ones you forget until later.</h3>
         </div>
         <Link className="primary-button" href="/dashboard">
           Go to Here

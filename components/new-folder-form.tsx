@@ -28,7 +28,7 @@ export function NewFolderForm({ onCreateFolder }: NewFolderFormProps) {
   }
 
   return (
-    <form className="stack-form" onSubmit={handleSubmit}>
+    <form className="stack-form compact-form" onSubmit={handleSubmit}>
       <label className="field">
         <span>New folder</span>
         <input
@@ -41,7 +41,7 @@ export function NewFolderForm({ onCreateFolder }: NewFolderFormProps) {
           required
         />
       </label>
-      <button className="primary-button" type="submit" disabled={isSaving}>
+      <button className="ghost-button wide-button" type="submit" disabled={isSaving}>
         {isSaving ? "Creating..." : "Create folder"}
       </button>
     </form>
